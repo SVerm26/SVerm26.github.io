@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Log in · Sean Vermaak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="pad"><div class="col">
+  <a class="name" href="index.html"><i></i>Sean Vermaak</a>
+  <nav><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="fund.html">Fund me</a><a href="login.html" aria-current="page">Log in</a></nav>
+</div></header>
+<main class="pad"><div class="col">
+<h1>Log in</h1>
+<div class="strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<p class="lede">Some content here is private. Enter the password to view it.</p>
+<form id="lock" class="card">
+  <label for="pw">Password</label>
+  <input id="pw" type="password" autocomplete="current-password" required>
+  <div class="btns" style="margin-top:0"><button class="btn" type="submit" id="go">Unlock</button></div>
+  <p class="err" id="err" hidden>That password didn't work. Try again.</p>
+</form>
+<div class="card private" id="private" hidden></div>
+<div class="btns" id="lockbar" hidden><button class="btn ghost" type="button" id="relock">Lock again</button></div>
+<p class="note" style="margin-top:16px">Private content is encrypted, so it can't be read from the site's code without the password.</p>
+</div></main>
+<footer class="pad"><div class="col"><span>© 2026 Sean Vermaak</span><span>Sample content, to be replaced</span></div></footer>
+<script>
+{
+const B={"s":"bQhk0hL68im39P0wScIwKQ==","i":"UjU0CNQXJUxG/Bwa","c":"v1hZ/KJEyn+smMBAY5dtu4HewHVJ0a25PrKiO86UTh1olx7PPM3FeIZirWOsJhpyPgjMIwtAUEiGpJ2LJREY0wJxBI3t/v9omhigDmpQK+oxKjU4Ft3h4HdoJO4GTMr+dowY+wWv0+2/im6iHkpBYr4nRSFiaYsXtTF/+2EnPhpLoLyOAivQ8J6ZI1EObbewguVkTYkZ+uocr0gDaKpNkYwjjziAwFQqmP7AAsd2HT5sslAcmFDNqyyZmGjGQi/HONoSZHkUO916sjN0pejA+ftriZ+zsxosGyhDSr3b6GNdS54x+9FDiUkKwYgwqwFe6+CMNnAjwKBSC5AgiZJb0D0yabU1f4nPwxUv5hGn5BSqQz3JtL7TijNp0y+9/UdQINGJHGrAZvAoGsZQCD5C21ZF4XFiGXND3oQjoZ/LT/FqmejmIo7kyjzWY3okb4NtA1eB4RfPmNm1mEwTWNdZ2AWlvVjKBdX2Pn5K9wFrs8/be63AEhsgtSf8Tzhx1htlCP8+9F7kLEpREKmivdyd51w6a5pLpueVwRkV5UMLUVPJSP8nUijqbISbrwZlRQ6h6w/6vYmuIxTRBcRBeSDZ1S2rwi/MSKo65uB4IA/wjxL5Mty3hPEUM1LjJAvBMUybjs/4aKAljnKWJSk0tZb62JjkX8mxKjhjMQ3alyegm+lOv1ZKFwOBivCcT3RGD/eSHt00SmY2fthyxmKpqBt1MnLrYdC9TAzTmFJw07RhzBcNnaNlUuk3HsjWsK8BXrh9SJUYPsfkMPs1mqS6Ezete7h9UQz0X5lLa20jyVhzkOr2Y2mPHzG2JAtOi8AjTVa8cVgoiRbW3WXo3SS/H1oKUI9NHFNaGLQKSftFNENufa4qs4rDop7gJZ7dTZTfilyNpCzkMpXbSMyUcSwcTHQGM/9XtmWJLXExkkaVhfKwKwUtCuIsZmbc/duy2PAbq/0u/wFqXW8MK6gcY9HANdB74NDjF2aWRNkHs6ifGyHDjwmZsJ49qx8bqqJylbi0zJ4ROz63bNuf3eUsnZa/B9aRQTfEU+hEx7Tt9Jp9vw++Xy0doJIexbJpCgZM8kTGkeHx+9qkoW6zzjvG8wTu8vxAX2OzxS3Vi8jufkyaJR3dN6C1ufJsz/eFkZgekvp+Xg+o5Z8r8Vsw38zbxnz6vvlXjJh+y9OslcEdq+62kBf2iHBhFulE9lG6ka52Ys4+VsD0X3ylbSzPHv0fuDWwOKvbkWm/6WxATMmp8HHQ1IYBqyAlrweuF6VcTb/r6You3XsXgTdCYLrL8bwac/BBttvOxBwSMf+cmHfR6PDtbP7X/R10yclJbOTe94ZbqhMLjAKN6/NVmVJ4EZ8VXc2xu7nA/hoIzZzyUw=="};
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const f=document.getElementById('lock'),err=document.getElementById('err'),out=document.getElementById('private'),go=document.getElementById('go');
+async function unlock(pw){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(B.s),iterations:200000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(B.i)},key,b64(B.c));
+  return new TextDecoder().decode(pt);
+}
+f.addEventListener('submit',async e=>{
+  e.preventDefault();err.hidden=true;go.textContent='Checking…';
+  try{out.innerHTML=await unlock(document.getElementById('pw').value);out.hidden=false;f.hidden=true;document.getElementById('lockbar').hidden=false;document.getElementById('pw').value='';}
+  catch(x){err.hidden=false;}
+  go.textContent='Unlock';
+});
+document.getElementById('relock').addEventListener('click',()=>{out.innerHTML='';out.hidden=true;document.getElementById('lockbar').hidden=true;f.hidden=false;});
+}
+</script>
+</body>
+</html>
