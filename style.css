@@ -1,23 +1,24 @@
 /* VOICE everyday, quiet and personal
    IDEA a quiet grey page that deepens as you scroll, one steel blue for actions
    PICTURE the portrait beside the overview on the home page
-   COLOUR cool grey ground, slate ink, one steel blue
+   COLOUR dark charcoal grey deepening downward, a soft blue glow at the top, steel blue accents
    TYPE Manrope 800 display + Manrope text
    LAYOUT one narrow column, generous air; nav on one line, wraps on phones */
-:root{color-scheme:light;
---bg:light-dark(#e4e6ea,#272b32);
---bg2:light-dark(#e4e6ea,#1a1d22);
---surface:light-dark(#ffffff,#2f343c);
+:root{color-scheme:dark;
+--bg:light-dark(#262b33,#262b33);
+--bg2:light-dark(#171b22,#171b22);
+--surface:light-dark(#2b323d,#2b323d);
 --ink:light-dark(#1c2330,#e6e9ee);
 --mute:light-dark(#5b6575,#9aa4b4);
---rule:light-dark(#d0d4da,#3a404a);
+--rule:light-dark(#3a4350,#3a4350);
 --blue:light-dark(#2f5d8c,#86acd8);
 --blue-soft:light-dark(#dde5ef,#2c3a4d)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:light}
+:root[data-theme=light]{color-scheme:dark}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);background-color:var(--bg2);color:var(--ink);font:17px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+body{background:radial-gradient(ellipse 90% 55% at 50% -8%,rgba(90,135,200,.22),transparent 70%),linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);background-color:var(--bg2);color:var(--ink);font:17px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
 a{color:var(--blue);text-underline-offset:3px}
 h1,h2{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
 h1{font-size:clamp(40px,7vw,64px)}
@@ -75,3 +76,26 @@ footer .col{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;c
 .addinfo p{margin:4px 0 0;color:var(--mute)}
 #lockbar{margin-top:16px}
 .private .rows{padding-left:0}
+@media(max-width:600px){
+body{font-size:16px}
+header{padding-block:14px}
+header .col{flex-direction:column;align-items:flex-start;gap:8px}
+nav{flex-wrap:nowrap;overflow-x:auto;gap:18px;width:100%;scrollbar-width:none}
+.xs{display:none}
+nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;flex:none}
+nav a{font-size:15px;padding:6px 0}
+main{padding-block:36px 48px}
+h1{font-size:38px}
+h2{font-size:22px;margin-top:36px}
+.lede{font-size:18px}
+.intro{margin:28px 0 32px}
+.photo{max-width:none;width:min(100%,260px)}
+.card{padding:18px}
+input{max-width:none}
+.btns .btn{flex:1 1 auto}
+.rows a,.rows .row{padding:14px 2px;gap:2px}
+.rows b{font-size:17px}
+.job{padding:12px 0}
+footer{padding-block:18px}
+}
