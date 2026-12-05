@@ -5,12 +5,12 @@
    TYPE Manrope 800 display + Manrope text
    LAYOUT one narrow column, generous air; nav on one line, wraps on phones */
 :root{color-scheme:light;
---bg:light-dark(#f2f3f5,#272b32);
---bg2:light-dark(#f2f3f5,#1a1d22);
+--bg:light-dark(#e4e6ea,#272b32);
+--bg2:light-dark(#e4e6ea,#1a1d22);
 --surface:light-dark(#ffffff,#2f343c);
 --ink:light-dark(#1c2330,#e6e9ee);
 --mute:light-dark(#5b6575,#9aa4b4);
---rule:light-dark(#dfe3e8,#3a404a);
+--rule:light-dark(#d0d4da,#3a404a);
 --blue:light-dark(#2f5d8c,#86acd8);
 --blue-soft:light-dark(#dde5ef,#2c3a4d)}
 :root[data-theme=light]{color-scheme:light}
