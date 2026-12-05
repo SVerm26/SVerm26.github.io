@@ -4,30 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>Contact · Sean Vermaak</title>
+<title>Contact Info · Sean Vermaak</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <header class="pad"><div class="col">
-  <a class="name" href="index.html"><i></i>Sean Vermaak</a>
-  <nav><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a><a href="fund.html">Fund me</a><a href="login.html">Log in</a></nav>
+  <a class="name" href="index.html">Sean Vermaak</a>
+  <nav><a href="index.html">Home</a><a href="social.html">Social Media</a><a href="fund.html">Fund me</a><a href="contact.html" aria-current="page">Contact Info</a><a href="resume.html">Resume</a></nav>
 </div></header>
 <main class="pad"><div class="col">
-<h1>Contact</h1>
-<div class="strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-<p class="lede">The best way to reach me is email. I usually reply within a couple of days.</p>
-<ul class="rows">
-  <li><a href="mailto:cookiesandcoke.cac@gmail.com"><b>Email outreach</b><span>cookiesandcoke.cac@gmail.com</span></a></li>
-  <li><a href="https://www.youtube.com/"><b>YouTube channel</b><span>youtube.com/@yourchannel</span></a></li>
-  <li><a href="https://www.instagram.com/"><b>Instagram</b><span>instagram.com/yourname</span></a></li>
-  <li><a href="https://www.facebook.com/"><b>Facebook</b><span>facebook.com/yourname</span></a></li>
-  <li><a href="https://www.linkedin.com/"><b>LinkedIn</b><span>linkedin.com/in/yourname</span></a></li>
-  <li><a href="https://github.com/sverm67"><b>GitHub</b><span>github.com/sverm67</span></a></li>
-</ul>
+<h1>Contact Info</h1>
+<p class="lede">My personal contact details are private. Enter the password to view them.</p>
+<form id="lock" class="card">
+  <label for="pw">Password</label>
+  <input id="pw" type="password" autocomplete="current-password" required>
+  <div class="btns" style="margin-top:0"><button class="btn" type="submit" id="go">Unlock</button></div>
+  <p class="err" id="err" hidden>That password didn't work. Try again.</p>
+</form>
+<div class="card private" id="private" hidden></div>
+<div class="btns" id="lockbar" hidden><button class="btn ghost" type="button" id="relock">Lock again</button></div>
+<p class="note" style="margin-top:16px">This content is encrypted, so it can't be read from the site's code without the password.</p>
 </div></main>
-<footer class="pad"><div class="col"><span>© 2026 Sean Vermaak</span><span>Sample content, to be replaced</span></div></footer>
-
+<footer class="pad"><div class="col"><span>© 2026 Sean Vermaak</span></div></footer>
+<script>window.LOCKED={"s":"e6gZfCMLbr7h2U65WM319w==","i":"Es5oIPA/LUKyDNst","c":"oWRjvWT2I0Un7z/NLjFT5dc8Bwa7k28yFHrRt0mIWupdIB25cuFd8cNZFdS8O6zuETGFggNck8uOcEUFOYy3BGLsmjT548rCxuJkmEztkiI0Dq6x8U/Eb3auQzr91pb8dezJEs2xGzivn70MHx8kJBL0tr3YqRewK820qW/dE/c0yO3/xB/Y3TvM0wRzkTWgy1nx6tzvZXPC2I8McLpP15B3sgXFyW/Gm5w2iu1M6XjMiJXOkGy6uDBLoGa8syBLzMU7UDaRKfvmb0/K4pXAX0QLhpVpm9lT1/uRftn5vfJh+y1h+UyKaVowZozvocJzYwj3Ro2uuabVNsVmd6GPo+jx29vOzmL7cQ/+vwwBZE6sgy6kupC4R0ibWD7r02+Nw2p6suk2KschotZNVgedl9LIPMHMPVsY3bsCbluc+kvLKLJ73PpKxe9rFNsLc9eR9NcVxu+pzOaIiKx3LFTGU9lckqTG8TaMEyGaAie4fR0DouF638JS0+67I3ARTFx+Zkj/D8o6zFpMHacrtXHTfG882CXtSAO7QbFsEcET4luVejtp3wX2RlkQxWEwhXkMHjb8jPhSKtzQmg88s+5CoIqaUOLK8hqnnSCCNDrYHkEGi02vZmfLfJxVztvvIZsKoyWw64RWB64lmAzRXcfSaYpMLXBlf+XlgMzQAz4MUByyv4SYxiPm4Zz/1isQ2hb75LHuvyA6CGksqnq/kndvd36gX8lGrIndtPxYOZtyp2B4gI2neV1NYsx5weMbiQqGhqyH/+hg9ygZ96yDFde3hddLyZyNZVLzArs+ia/u/rGSHfcFVpxkCnPRV2Xn78iLg8Zhqf6PZZyOwhtznE3XICWL4ceTCMyUrVX0SHBe1PuIOb1ujyOA/lPT/pnAiIuvanH5mZ/0s80zjIjDjSce6g1vkxtjOqi9"};</script>
+<script src="lock.js"></script>
 </body>
 </html>
